@@ -2,9 +2,12 @@
   "name": "karaoke-app",
   "version": "1.0.0",
   "description": "A simple karaoke web app with Node.js, Express, and Socket.IO",
+  "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "bun run server.js",
+    "build": "bun run build.js"
   },
   "dependencies": {
     "express": "^4.17.1",

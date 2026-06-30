@@ -1,16 +1,21 @@
-const express = require('express');
+import express from 'express';
+import { createServer } from 'http';
+import { Server } from "socket.io";
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 const app = express();
-const http = require('http');
-const server = http.createServer(app);
-const { Server } = require("socket.io");
+const server = createServer(app);
 const io = new Server(server);
-const fs = require('fs');
-const path = require('path');
+
+// Bun equivalent of __dirname
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 const PORT = 3000;
 
 // Servir les fichiers statiques du dossier 'public'
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Servir les fichiers vidéo du dossier 'songs'
 app.use('/songs', express.static(path.join(__dirname, 'songs')));
