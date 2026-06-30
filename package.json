@@ -1,0 +1,14 @@
+{
+  "name": "karaoke-app",
+  "version": "1.0.0",
+  "description": "A simple karaoke web app with Node.js, Express, and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "miniget": "^4.2.3",
+    "socket.io": "^4.0.0"
+  }
+}

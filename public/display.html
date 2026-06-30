@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaoké - Display</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="video-container">
+        <video id="video-player" width="100%" height="100%"></video>
+        <div id="placeholder">
+            <img id="placeholder-img-1" src="/images/placeholder-1.jpg" alt="En attente d'une chanson" class="visible">
+            <img id="placeholder-img-2" src="/images/placeholder-2.jpg" alt="En attente d'une chanson">
+        </div>
+    </div>
+    <button id="fullscreen-btn">Plein Écran</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/display.js"></script>
+</body>
+</html>

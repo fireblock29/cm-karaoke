@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaoké - Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <h2>Chansons</h2>
+            <ul id="songs"></ul>
+        </div>
+        <div class="main-content">
+            <div class="video-preview-container">
+                <video id="video-preview" muted></video>
+                <div id="preview-placeholder">Retour vidéo</div>
+            </div>
+            <div class="playback-controls">
+                <div id="progress-bar-container">
+                    <progress id="progress-bar" value="0" max="100"></progress>
+                </div>
+                <div class="buttons-container">
+                    <button id="play-pause-btn"><img src="/images/play.png" alt="Play/Pause"></button>
+                    <button id="stop-btn"><img src="/images/stop.png" alt="Stop"></button> <!-- Assuming you have a stop icon -->
+                </div>
+                <div class="song-info">
+                    En cours : <span id="current-song">Aucune</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
