@@ -37,7 +37,7 @@ console.log('🔨 Building with bun...');
 
 try {
   // Compiler le serveur en exe
-  execSync('bun build server.js --compile --outfile dist/karaoke-app.exe', {
+  execSync('bun build server.js --compile --target=bun-windows-x64 --outfile dist/karaoke-app.exe', {
     stdio: 'inherit',
     cwd: __dirname
   });

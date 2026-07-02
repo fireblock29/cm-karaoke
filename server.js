@@ -9,8 +9,15 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server);
 
-// Bun equivalent of __dirname
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
+// Déterminer le répertoire de base (pour l'exécutable compilé ou le développement)
+let __dirname;
+if (process.execPath.endsWith('bun.exe') || process.execPath.endsWith('node')) {
+  // Mode développement
+  __dirname = fileURLToPath(new URL('.', import.meta.url));
+} else {
+  // Mode exécutable compilé - utiliser le dossier de l'exécutable
+  __dirname = path.dirname(process.execPath);
+}
 
 const PORT = 3000;
 
